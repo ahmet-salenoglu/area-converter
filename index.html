@@ -1,0 +1,30 @@
+<!doctype html>
+  <html lang="en">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Area converter</title>
+<style>body{font-family:system-ui,sans-serif;background:#eef4f3;color:#18312d;margin:0;padding:2rem}main{max-width:34rem;margin:2rem auto;background:white;padding:2rem;border-radius:1rem;box-shadow:0 4px 24px #0002}label{display:block;font-weight:600;margin-top:1rem}input,select{box-sizing:border-box;width:100%;font:inherit;padding:.7rem;margin-top:.4rem}#result{font-size:1.3rem;font-weight:700;color:#126957}small{color:#526762}</style>
+<main>
+  <h1>Area converter / محوّل المساحة</h1>
+  <p>Convert between square metres and square feet. Works offline.</p>
+  <label for="amount">Area / المساحة</label>
+  <input id="amount" type="number" min="0" step="any" inputmode="decimal" placeholder="0">
+  <label for="direction">Convert / التحويل</label>
+  <select id="direction"><option value="m">m² → ft²</option><option value="f">ft² → m²</option></select>
+<p id="result" role="status" aria-live="polite">Enter an area / أدخل المساحة</p>
+  <small>1 m² = 10.7639104167 ft². Results are rounded to 4 decimal places.</small>
+  </main>
+  <script>
+  const amount = document.getElementById("amount");
+const direction = document.getElementById("direction");
+const result = document.getElementById("result");
+function update() {
+  const value = Number(amount.value);
+  if (amount.value === "" || !Number.isFinite(value) || value < 0) { result.textContent = "Enter a non-negative area / أدخل مساحة صالحة"; return; }
+  const converted = direction.value === "m" ? value * 10.7639104167 : value / 10.7639104167;
+  result.textContent = Number.isFinite(converted) ? converted.toFixed(4) + (direction.value === "m" ? " ft²" : " m²") : "Value too large";
+}
+amount.addEventListener("input", update);
+direction.addEventListener("change", update);
+</script>
+</html>
